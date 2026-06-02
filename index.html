@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+<link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/8318/8318674.png">
+    <title>E-TRASH</title>
+    
+    <!-- Bootstrap 5.3.3 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #00E676;
+            --primary-dark: #00B248;
+            --secondary: #1A362B;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --gray-text: #475569;
+            --accent: #FFB300;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 5px;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            backdrop-filter: blur(12px);
+            background-color: rgba(15, 23, 42, 0.9) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            color: var(--primary) !important;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(26, 54, 43, 0.85)), 
+                        url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero .btn-success {
+            background-color: var(--primary-dark);
+            border: none;
+            padding: 14px 35px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 230, 118, 0.3);
+        }
+
+        .hero .btn-success:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 230, 118, 0.5);
+        }
+
+        /* Section Global Titles */
+        .section-title {
+            color: var(--secondary);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 45px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Cards and Hover Interactions */
+        .card {
+            border: none;
+            border-radius: 16px;
+            background: #ffffff;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 230, 118, 0.1);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .icon-box {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        /* Statistics Counter Section */
+        .stats {
+            background: linear-gradient(135deg, var(--secondary), #0d231a);
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Enhanced Timeline Style */
+        .timeline {
+            border-left: 4px solid var(--primary);
+            padding-left: 30px;
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            border: 4px solid var(--secondary);
+            border-radius: 50%;
+            left: -40px;
+            top: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background-color: var(--primary);
+            scale: 1.3;
+        }
+
+        /* Map Frames Styling */
+        iframe {
+            border: 0;
+            border-radius: 12px;
+            filter: grayscale(0.2) contrast(1.1);
+            transition: filter 0.3s ease;
+        }
+
+        iframe:hover {
+            filter: grayscale(0);
+        }
+
+        /* Footer Decoration */
+        footer {
+            background: var(--dark);
+            color: #94A3B8;
+            border-top: 4px solid var(--secondary);
+        }
+
+        footer h4 {
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Alert Warning Callouts */
+        .callout-warning {
+            background: rgba(255, 179, 0, 0.05);
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <i class="bi bi-recycle me-2"></i>E-TRASH
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre REEE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#impactos">Impactos Ocultos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#obsolescencia">Obsolescência</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reciclagem">Logística Reversa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#mapas">Ecopontos</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container text-center">
+            <span class="badge bg-success mb-3 px-3 py-2 fs-6">Conscientização Global & Ação Local</span>
+            <h1 class="display-2 fw-bold animate__animated animate__fadeInDown">E-TRASH</h1>
+            <p class="lead mt-3 fs-3 text-light-50 max-w-xl mx-auto">
+                Transformando a gestão de resíduos eletrônicos para blindar o nosso ecossistema.
+            </p>
+            <p class="mt-4 text-white-50 mx-auto" style="max-width: 700px;">
+                O avanço digital gera toneladas de rejeitos tóxicos diariamente. Descubra os riscos do descarte negligente, entenda a urgência da reciclagem especializada e localize coletores autorizados na sua região.
+            </p>
+            <a href="#sobre" class="btn btn-success btn-lg mt-4 shadow-sm">
+                <i class="bi bi-arrow-down-circle me-2"></i>Iniciar Diagnóstico
+            </a>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="py-5" id="sobre">
+        <div class="container py-4">
+            <h2 class="section-title text-center">O Que São os Resíduos Eletrônicos (REEE)?</h2>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <p class="lead text-muted">
+                        Os Resíduos de Equipamentos Elétricos e Eletrônicos (REEE) compreendem qualquer produto industrializado alimentado por corrente elétrica ou campos magnéticos que perdeu sua utilidade primária.
+                    </p>
+                    <p>
+                        A classificação padrão engloba desde eletrodomésticos de grande porte até os microcomponentes digitais que carregamos no bolso:
+                    </p>
+                    <div class="row g-2 my-3">
+                        <div class="col-sm-6">
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-check2-circle text-success me-2"></i>Smartphones e Tablets</li>
+                                <li><i class="bi bi-check2-circle text-success me-2"></i>Desktops e Notebooks</li>
+                                <li><i class="bi bi-check2-circle text-success me-2"></i>Monitores, TVs e Telas LED</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6">
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-check2-circle text-success me-2"></i>Pilhas, Baterias e Nobreaks</li>
+                                <li><i class="bi bi-check2-circle text-success me-2"></i>Impressoras e Periféricos</li>
+                                <li><i class="bi bi-check2-circle text-success me-2"></i>Fios, Cabos e Adaptadores</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="callout-warning mt-4">
+                        <h5><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>O Erro Crítico do Descarte Comum</h5>
+                        <p class="mb-0 text-muted small">
+                            Arremessar esses itens no lixo doméstico convencional ou abandoná-los em lotes vagos inicia uma reação em cadeia de degradação química irreversível. Componentes estáticos não se decompõem; eles fraturam-se e liberam toxinas no bioma.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=800&q=80" 
+                         alt="Lixo eletrônico amontoado" class="img-fluid rounded-4 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTATÍSTICAS -->
+    <section class="stats py-5 shadow-inner">
+        <div class="container text-center py-3">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h1>62 Milhões</h1>
+                    <p class="mb-0 text-white-50">De toneladas métricas despejadas anualmente no planeta.</p>
+                </div>
+                <div class="col-md-4">
+                    <h1>Apenas 22%</h1>
+                    <p class="mb-0 text-white-50">Deste total passa por circuitos oficiais de reciclagem certificada.</p>
+                </div>
+                <div class="col-md-4">
+                    <h1>5º Lugar</h1>
+                    <p class="mb-0 text-white-50">É a posição ocupada pelo Brasil no ranking mundial de geradores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACTOS DO DESCARTE INCORRETO -->
+    <section class="py-5 bg-light" id="impactos">
+        <div class="container py-4">
+            <h2 class="section-title text-center">Os Perigos Ocultos do Descarte Incorreto</h2>
+            <p class="text-center text-muted mx-auto mb-5" style="max-width: 800px;">
+                Quando negligenciamos o destino de placas-mãe, baterias de lítio e displays, transformamos inovação em vetores de morte e contaminação em massa. Veja como os ecossistemas colapsam:
+            </p>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100 p-3">
+                        <div class="card-body text-center">
+                            <div class="icon-box"><i class="bi bi-tree"></i></div>
+                            <h4 class="fw-bold mb-3">Lixiviação e Solo Estéril</h4>
+                            <p class="text-muted small">
+                                Sob a ação da chuva e do calor, metais pesados altamente instáveis como o <strong>Cádmio</strong> e o <strong>Chumbo</strong> infiltram-se na terra cultivável. Isso esteriliza microrganismos vitais para a agricultura e contamina plantas alimentícias por absorção radicular.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100 p-3">
+                        <div class="card-body text-center">
+                            <div class="icon-box"><i class="bi bi-droplet"></i></div>
+                            <h4 class="fw-bold mb-3">Envenenamento de Aquíferos</h4>
+                            <p class="text-muted small">
+                                O vazamento de compostos químicos atravessa as camadas de subsolo até atingir lençóis freáticos e bacias hidrográficas. Um único grama de <strong>Mercúrio</strong> derivado de chaves elétricas danificadas é capaz de poluir milhares de litros de água potável por décadas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100 p-3">
+                        <div class="card-body text-center">
+                            <div class="icon-box"><i class="bi bi-heart-pulse"></i></div>
+                            <h4 class="fw-bold mb-3">Bioacumulação Humana</h4>
+                            <p class="text-muted small">
+                                Elementos nocivos entram na cadeia alimentar (através da água filtrada inadequadamente ou peixes contaminados). No organismo humano, estes metais não são expelidos, gerando mutações genéticas, disfunções no sistema nervoso central e falhas renais severas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOVA SEÇÃO: OBSOLESCÊNCIA E SOCIEDADE -->
+    <section class="py-5" id="obsolescencia">
+        <div class="container py-4">
+            <h2 class="section-title text-center">A Relação Entre Consumo e Saúde Coletiva</h2>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 order-lg-2">
+                    <h3 class="fw-bold text-success mb-3">A Cilada da Obsolescência Programada</h3>
+                    <p class="text-muted">
+                        Dispositivos são intencionalmente projetados pelas indústrias para apresentar falhas operacionais ou incompatibilidades de software dentro de poucos anos. Essa cultura de obsolescência força ciclos de substituição desenfreados, saturando a capacidade de aterros sanitários ao redor de todo o mundo.
+                    </p>
+                    <h3 class="fw-bold text-success mt-4 mb-3">Riscos Sociais e Trabalho Informal</h3>
+                    <p class="text-muted">
+                        Em áreas vulneráveis, a ausência de infraestrutura para coleta técnica faz surgir lixões informais onde comunidades e catadores sem proteção manejam carcaças e queimam cabos a céu aberto para extrair cobre. O vapor inalado destas queimas libera dioxinas cancerígenas que reduzem drasticamente a expectativa de vida das populações locais.
+                    </p>
+                </div>
+                <div class="col-lg-6 order-lg-1">
+                    <img src="https://bhrecicla.com.br/wp-content/uploads/2021/05/blogpost110.png" 
+                         alt="Placas de circuito velhas" class="img-fluid rounded-4 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECICLAGEM E LOGÍSTICA REVERSA -->
+    <section class="bg-light py-5" id="reciclagem">
+        <div class="container py-4">
+            <h2 class="section-title text-center">O Ciclo de Logística Reversa Eficiente</h2>
+            <p class="text-center text-muted mx-auto mb-5" style="max-width: 700px;">
+                Para que os eletrônicos não firam a biosfera, eles devem passar por um processo rigoroso de desmanche e triagem industrial. Conheça as etapas desse ecossistema:
+            </p>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h5 class="fw-bold text-dark">1. Entrega Voluntária e Coleta Coordenada</h5>
+                            <p class="text-muted small">O consumidor final cessa o uso do aparelho e realiza o descarte em postos autorizados (Ecopontos) ou distribuidoras comerciais que mantêm urnas específicas de recolhimento.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5 class="fw-bold text-dark">2. Triagem e Classificação de Periculosidade</h5>
+                            <p class="text-muted small">Os lotes de e-trash são organizados por tipologias de risco. Equipamentos inteiros que ainda funcionam são separados para doações sociais, e o restante segue para desmantelamento total.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5 class="fw-bold text-dark">3. Desmanche Mecânico e Descontaminação</h5>
+                            <p class="text-muted small">Profissionais munidos de EPIs isolam elementos perigosos — como gases refrigerantes e fluidos químicos de capacitores antigos — antes de triturar as estruturas externas plásticas e metálicas.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5 class="fw-bold text-dark">4. Refino Fracionado e Separação de Metais</h5>
+                            <p class="text-muted small">Ímãs de alta potência, técnicas de flutuação e separadores ópticos isolam polímeros sintéticos de frações metálicas nobres, resultando em insumos limpos prontos para derretimento.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5 class="fw-bold text-dark">5. Reinserção na Economia Circular</h5>
+                            <p class="text-muted small">Os metais purificados e os plásticos re-granulados são comercializados de volta para as indústrias eletrônicas como matéria-prima primária, poupando a mineração destrutiva da natureza.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATERIAIS RECUPERADOS -->
+    <section class="py-5">
+        <div class="container py-4">
+            <h2 class="section-title text-center">Mineração Urbana: Materiais Recuperados</h2>
+            <p class="text-center text-muted mb-5">Reciclar preserva a escassez de recursos finitos e evita a abertura de novas minas terrestres.</p>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card shadow-sm text-center p-4 border-top border-warning border-4">
+                        <h1 class="mb-3">🥇</h1>
+                        <h5 class="fw-bold">Ouro de Alta Pureza</h5>
+                        <p class="text-muted small mb-0">Extraído dos pinos de conexão dos processadores mais rápidos do mercado.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm text-center p-4 border-top border-secondary border-4">
+                        <h1 class="mb-3">🥈</h1>
+                        <h5 class="fw-bold">Prata Industrial</h5>
+                        <p class="text-muted small mb-0">Recuperada de soldas eletrônicas complexas e trilhas de placas-mãe.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm text-center p-4 border-top border-danger border-4">
+                        <h1 class="mb-3">🔌</h1>
+                        <h5 class="fw-bold">Cobre e Alumínio</h5>
+                        <p class="text-muted small mb-0">Aproveitados integralmente a partir da fiação interna e bobinas de indução.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm text-center p-4 border-top border-success border-4">
+                        <h1 class="mb-3">♻️</h1>
+                        <h5 class="fw-bold">Polímeros de Engenharia</h5>
+                        <p class="text-muted small mb-0">Carcaças de gabinetes plásticos que viram novos eletrodomésticos utilitários.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAPAS CORRIGIDOS (GUARATINGUETÁ) -->
+    <section class="bg-light py-5" id="mapas">
+        <div class="container py-4">
+            <h2 class="section-title text-center">Pontos Oficiais de Coleta em Guaratinguetá - SP</h2>
+            <p class="text-center text-muted mb-5 mx-auto" style="max-width: 600px;">
+                Evite intermediários ilegais. Entregue os seus aparelhos obsoletos diretamente nos postos autorizados da prefeitura e de parceiros ecológicos listados abaixo:
+            </p>
+
+            <div class="row g-4">
+                <!-- MAPA 1 -->
+                <div class="col-lg-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-geo-alt-fill text-success fs-3 me-3"></i>
+                                <div>
+                                    <h5 class="fw-bold mb-0">Ecoponto Pedregulho</h5>
+                                    <small class="text-muted">Rua Alfonso Giannico, 341 - Pedregulho</small>
+                                </div>
+                            </div>
+                            <div class="ratio ratio-16x9">
+                                <iframe src="https://maps.google.com/maps?q=Rua%20Alfonso%20Giannico,%20341,%20Guaratingueta%20-%20SP&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAPA 2 -->
+                <div class="col-lg-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-geo-alt-fill text-success fs-3 me-3"></i>
+                                <div>
+                                    <h5 class="fw-bold mb-0">PEV São Dimas</h5>
+                                    <small class="text-muted">Avenida São Dimas, 441 - Jardim São Dimas</small>
+                                </div>
+                            </div>
+                            <div class="ratio ratio-16x9">
+                                <iframe src="https://maps.google.com/maps?q=Avenida%20Sao%20Dimas,%20441,%20Guaratingueta%20-%20SP&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAPA 3 -->
+                <div class="col-lg-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-geo-alt-fill text-success fs-3 me-3"></i>
+                                <div>
+                                    <h5 class="fw-bold mb-0">PEV Santa Luzia</h5>
+                                    <small class="text-muted">Rua Geraldo Alckmin - Santa Luzia</small>
+                                </div>
+                            </div>
+                            <div class="ratio ratio-16x9">
+                                <iframe src="https://maps.google.com/maps?q=Rua%20Geraldo%20Alckmin,%20Guaratingueta%20-%20SP&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAPA 4 -->
+                <div class="col-lg-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-geo-alt-fill text-success fs-3 me-3"></i>
+                                <div>
+                                    <h5 class="fw-bold mb-0">PEV Engenheiro Neiva</h5>
+                                    <small class="text-muted">Avenida BASF, 217 - Eng. Neiva</small>
+                                </div>
+                            </div>
+                            <div class="ratio ratio-16x9">
+                                <iframe src="https://maps.google.com/maps?q=Avenida%20BASF,%20217,%20Guaratingueta%20-%20SP&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCLUSÃO -->
+    <section class="py-5">
+        <div class="container text-center py-4" style="max-width: 800px;">
+            <div class="icon-box bg-success text-white mb-4"><i class="bi bi-globe-americas"></i></div>
+            <h2 class="section-title">O Futuro Depende da Sua Próxima Decisão</h2>
+            <p class="fs-5 text-muted">
+                O descarte planejado do lixo eletrônico desonera o sistema de saúde pública, zera a pegada de contaminação por substâncias pesadas no solo paulista e impulsiona empregos verdes na cadeia de reciclagem técnica.
+            </p>
+            <p class="fw-bold text-success mt-3">Separe os cabos velhos, retire as baterias viciadas do fundo da gaveta e visite o Ecoponto mais próximo hoje mesmo!</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-5 text-center text-md-start">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-md-6 text-center text-md-start">
+                    <h4 class="d-flex align-items-center justify-content-center justify-content-md-start"><i class="bi bi-recycle text-success me-2"></i>E-TRASH</h4>
+                    <p class="mb-0 small">Hub institucional focado na conscientização, preservação de ecossistemas urbanos e aceleração da economia circular nacional.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-1 small">© 2026 - Conscientização e Cidadania Verde.</p>
+                    <p class="mb-0 small text-muted">Desenvolvido em conformidade com as diretrizes da Política Nacional de Resíduos Sólidos (PNRS).</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
